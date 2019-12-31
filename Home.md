@@ -36,8 +36,8 @@ packages, as well as tooling around Python development and documentation in gene
 * Sphinx Setup
 * API Generation
 * Intersphinx
-* Hosting Documentation (Doctr, ReadTheDocs)
-* Showing multiple versions in Doctr
+* [Documentation Hosting](Documentation-Hosting)
+* [Showing multiple versions in Doctr](Showing-multiple-versions-in-Doctr)
 
 
 ## Code Style
