@@ -44,11 +44,20 @@ As pointed out in the [Doctr FAQ][], the main benefit of Doctr is the complete c
 Disadvantages of Doctr:
 
 - Since the `gh-pages` branch is part of the repository, using it to host the documentation can significantly increase the repository size. Some care must be taken not to push large binary objects (e.g. pdf versions of the documentation) for every commit. It may be necessary to perform some manual cleanup (`git squash`) on the `gh-pages` branch.
-- No versions menu out of the box. However, this can be remedied with some custom code (eliminating the problems with RTD's versions menu)
+- No versions menu out of the box. However, this can be [remedied with some custom code](Showing-multiple-versions-in-Doctr) (eliminating the problems with RTD's versions menu)
 
 ### Setting up Doctr
 
-TODO
+See the [Doctr documentation][Doctr]. Projects that use [goerz/cookiecutter-pypackage][CC] should set up Doctr with
+
+~~~
+tox -e run-cmd -- doctr configure --no-upload-key --no-authenticate --key-path docs/doctr_deploy_key
+~~~
+
+Then,
+* Set up the deploy key on Github (using the link printed by Doctr)
+* Update the project's `.travis.yml` for the [Docs task](https://github.com/goerz/cookiecutter-pypackage/blob/9c5cf7bf469a6901973bad358d30e00fbd8eb2dc/tests/examples/default/python_boilerplate/.travis.yml#L16-L21) with the secure environment variable for the deploy key.
+* Commit `.travis.yml` and `docs/doctr_deploy_key.enc` and push
 
 
 [ReadTheDocs]: https://readthedocs.org
@@ -58,3 +67,4 @@ TODO
 [Doctr FAQ]: https://drdoctr.github.io/#faq
 [Github Pages]: https://pages.github.com
 [Travis]: https://travis-ci.org
+[CC]: https://github.com/goerz/cookiecutter-pypackage
