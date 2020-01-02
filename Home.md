@@ -24,6 +24,7 @@ packages, as well as tooling around Python development and documentation in gene
 
 * Using pytest
 * Continuous Integration with TravisCI and AppVeyor
+* How to install texlive on Travis
 * [Testing against Multiple Versions of Python with tox](Testing-against-Multiple-Versions-of-Python-with-tox)
 * Debugging Recommendations
 * Measuring Test Coverage
