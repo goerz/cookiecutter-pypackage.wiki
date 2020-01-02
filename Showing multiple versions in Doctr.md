@@ -1,5 +1,5 @@
 
-[Doctr][] has [many advantages over ReadTheDocs](Documentation-Hosting#Advantages-of-Doctr-compared-to-ReadTheDocs). However, out of the box, it does have any way to show the documentation for different releases, the way ReadTheDocs does with its "version menu".
+[Doctr][] has [many advantages over ReadTheDocs](Documentation-Hosting#Advantages-of-Doctr-compared-to-ReadTheDocs). However, out of the box, it does not have any way to show the documentation for different releases, the way ReadTheDocs does with its "version menu".
 
 ![Doctr versions-menu screenshot](screenshot/doctr_menu.png "A versions menu in Doctr")
 
@@ -47,7 +47,7 @@ A similar version menu, looking like the above screenshot (from the [`krotov` pr
 
     This script is [called during `doctr deploy`](https://github.com/goerz/cookiecutter-pypackage/blob/9c5cf7bf469a6901973bad358d30e00fbd8eb2dc/tests/examples/default/python_boilerplate/.travis/doctr_build.sh#L120-L122) to generate the above `versions.json` file. It works in conjunction with [`versions.py`](https://github.com/goerz/cookiecutter-pypackage/blob/master/tests/examples/default/python_boilerplate/.travis/versions.py).
 
-    It looks for all subfolders in the `gh-pages` branch. The names of these folders are assumed to correspond to git tags or branch names. That means that for release versions, the tag name should be something like `v0.1.0`. The most current of these (non-pre-)releases (according to [PEP 440][] / [`setuptools` `parse_version`][parse_version]) is detected as the `latest_release`. All other releases will be detected as `outdated`. Non-releases (e.g. `master`) or pre-releases will be detected as `unreleased`.
+    It looks for all subfolders in the `gh-pages` branch. The names of these folders are assumed to correspond to git tags or branch names. That means that for release versions, the tag name should be something like `v0.1.0`. The most current of these (non-pre-)releases (according to [PEP 440][] / [`parse_version`][parse_version]) is detected as the `latest_release`. All other releases will be detected as `outdated`. Non-releases (e.g. `master`) or pre-releases will be detected as `unreleased`.
 
     For every folder, download links are read from a text file `_downloads` directly inside that folder, if it exists. The labels for the download links are derived from the file extension (the part of the URL after the last dot).
 
