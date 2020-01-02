@@ -68,10 +68,10 @@ One recommended provider is [Bintray][]. Another possibility is to attach the do
 
 [Bintray][] has a generous free account for open source project. Create an account there, and set up a "repo" and "package" mirroring the names of the Github project.
 
-Uploading to Bintray requires to [set the `BINTRAY_USER`, `BINTRAY_SUBJECT`, `BINTRAY_REPO`, `BINTRAY_PACKAGE` and `BINTRAY_TOKEN` environment variables in `.travis.yml`](https://github.com/goerz/cookiecutter-pypackage/blob/9c5cf7bf469a6901973bad358d30e00fbd8eb2dc/%7B%7Bcookiecutter.project_slug%7D%7D/.travis.yml#L44-L59). In `doctr_build.sh`, you [can verify that these environment variables are set correctly](https://github.com/goerz/cookiecutter-pypackage/blob/9c5cf7bf469a6901973bad358d30e00fbd8eb2dc/%7B%7Bcookiecutter.project_slug%7D%7D/.travis/doctr_build.sh#L15-L35):
+Uploading to Bintray requires to [set the `BINTRAY_USER`, `BINTRAY_SUBJECT`, `BINTRAY_REPO`, `BINTRAY_PACKAGE` and `BINTRAY_TOKEN` environment variables in `.travis.yml`](https://github.com/goerz/cookiecutter-pypackage/blob/9c5cf7bf469a6901973bad358d30e00fbd8eb2dc/%7B%7Bcookiecutter.project_slug%7D%7D/.travis.yml#L44-L59). In `doctr_build.sh`, you [can verify that these environment variables are set correctly](https://github.com/goerz/cookiecutter-pypackage/blob/a89a4e80e01be05aee8fb44d724fdee767b6cc7b/%7B%7Bcookiecutter.project_slug%7D%7D/.travis/doctr_build.sh#L15-L35):
 
 ~~~bash
-if [ ! -z "$TRAVIS" ]; then
+if [ ! -z "$TRAVIS" ] && [ "$TRAVIS_EVENT_TYPE" != "pull_request" ]; then
     echo "## Check bintray status"
     # We *always* do this check: we don't just want to find out about
     # authentication errors when making a release
@@ -124,10 +124,10 @@ fi
 Attaching files to a Github release [requires a `GITHUB_TOKEN` for authorization in the `.travis.yml` file](https://github.com/goerz/cookiecutter-pypackage/blob/9c5cf7bf469a6901973bad358d30e00fbd8eb2dc/%7B%7Bcookiecutter.project_slug%7D%7D/.travis.yml#L35-L41).
 Note that such a token has very broad authorization to *all* repositories for a particular user account. If you use such a token, you might as well use it also for deploying Doctr (in lieu of the more [fine-tuned deploy key](https://drdoctr.github.io/#faq)).
 
-In `doctr_build.sh`, the `GITHUB_TOKEN` [can be verified as](https://github.com/goerz/cookiecutter-pypackage/blob/9c5cf7bf469a6901973bad358d30e00fbd8eb2dc/%7B%7Bcookiecutter.project_slug%7D%7D/.travis/doctr_build.sh#L41-L51)
+In `doctr_build.sh`, the `GITHUB_TOKEN` [can be verified as](https://github.com/goerz/cookiecutter-pypackage/blob/a89a4e80e01be05aee8fb44d724fdee767b6cc7b/%7B%7Bcookiecutter.project_slug%7D%7D/.travis/doctr_build.sh#L41-L51)
 
 ~~~bash
-if [ ! -z "$TRAVIS" ]; then
+if [ ! -z "$TRAVIS" ] && [ "$TRAVIS_EVENT_TYPE" != "pull_request" ]; then
     echo "## Check GITHUB_TOKEN status"
     # We *always* do this check: we don't just want to find out about
     # authentication errors when making a release
